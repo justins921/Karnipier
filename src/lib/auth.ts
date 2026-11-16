@@ -1,26 +1,21 @@
-const AUTH_KEY = "piers2u_admin_auth";
+import { getSupabase } from "./supabase";
 
-// In production, replace with a proper auth system (e.g., NextAuth.js).
-// This is a simple client-side check for demo/MVP purposes.
-const ADMIN_PASSWORD = "piers2u-admin-2025";
-
-export function login(password: string): boolean {
-  if (password === ADMIN_PASSWORD) {
-    if (typeof window !== "undefined") {
-      sessionStorage.setItem(AUTH_KEY, "authenticated");
-    }
-    return true;
-  }
-  return false;
+// Admin auth is backed by Supabase Auth. Only the site owner's account can
+// sign in, and row level security on the `classifieds` table is what
+// actually gates writes; this module just manages the session.
+export async function login(email: string, password: string): Promise<boolean> {
+  const { error } = await getSupabase().auth.signInWithPassword({
+    email,
+    password,
+  });
+  return !error;
 }
 
-export function logout(): void {
-  if (typeof window !== "undefined") {
-    sessionStorage.removeItem(AUTH_KEY);
-  }
+export async function logout(): Promise<void> {
+  await getSupabase().auth.signOut();
 }
 
-export function isAuthenticated(): boolean {
-  if (typeof window === "undefined") return false;
-  return sessionStorage.getItem(AUTH_KEY) === "authenticated";
+export async function isAuthenticated(): Promise<boolean> {
+  const { data } = await getSupabase().auth.getSession();
+  return !!data.session;
 }

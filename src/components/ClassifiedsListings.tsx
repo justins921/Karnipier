@@ -58,7 +58,12 @@ export default function ClassifiedsListings() {
   const [listings, setListings] = useState<ClassifiedListing[] | null>(null);
 
   useEffect(() => {
-    setListings(getListings());
+    getListings()
+      .then(setListings)
+      .catch(() => {
+        // Keep the static fallback content if the listings service is
+        // unreachable; it mirrors the seeded listings.
+      });
   }, []);
 
   // Before hydration, show fallback static content

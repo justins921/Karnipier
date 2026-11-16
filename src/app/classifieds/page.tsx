@@ -36,7 +36,7 @@ export default function ClassifiedsPage() {
         </div>
       </section>
 
-      {/* Dynamic Listings (reads from localStorage when available) */}
+      {/* Dynamic Listings (live from the classifieds database) */}
       <ClassifiedsListings />
 
       {/* Contact for Listings */}

@@ -27,21 +27,28 @@ export default function AdminClassifiedsPage() {
   const [editing, setEditing] = useState<ClassifiedListing | null>(null);
   const [isNew, setIsNew] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
+  const [actionError, setActionError] = useState("");
 
-  const loadListings = useCallback(() => {
-    setListings(getListings());
+  const loadListings = useCallback(async () => {
+    try {
+      setListings(await getListings());
+    } catch {
+      setActionError("Could not load listings. Please refresh the page.");
+    }
   }, []);
 
   useEffect(() => {
-    if (!isAuthenticated()) {
-      router.replace("/admin");
-      return;
-    }
-    loadListings();
+    (async () => {
+      if (!(await isAuthenticated())) {
+        router.replace("/admin");
+        return;
+      }
+      loadListings();
+    })();
   }, [router, loadListings]);
 
-  function handleLogout() {
-    logout();
+  async function handleLogout() {
+    await logout();
     router.push("/admin");
   }
 
@@ -60,24 +67,39 @@ export default function AdminClassifiedsPage() {
     setIsNew(false);
   }
 
-  function handleSave() {
+  async function handleSave() {
     if (!editing) return;
     if (!editing.title.trim()) return;
-    saveListing(editing);
-    setEditing(null);
-    setIsNew(false);
-    loadListings();
+    setActionError("");
+    try {
+      await saveListing(editing);
+      setEditing(null);
+      setIsNew(false);
+      loadListings();
+    } catch {
+      setActionError("Could not save the listing. Please try again.");
+    }
   }
 
-  function handleDelete(id: string) {
-    deleteListing(id);
-    setConfirmDelete(null);
-    loadListings();
+  async function handleDelete(id: string) {
+    setActionError("");
+    try {
+      await deleteListing(id);
+      setConfirmDelete(null);
+      loadListings();
+    } catch {
+      setActionError("Could not delete the listing. Please try again.");
+    }
   }
 
-  function handleToggleSold(listing: ClassifiedListing) {
-    saveListing({ ...listing, sold: !listing.sold });
-    loadListings();
+  async function handleToggleSold(listing: ClassifiedListing) {
+    setActionError("");
+    try {
+      await saveListing({ ...listing, sold: !listing.sold });
+      loadListings();
+    } catch {
+      setActionError("Could not update the listing. Please try again.");
+    }
   }
 
   const activeListings = listings.filter((l) => !l.sold);
@@ -110,6 +132,12 @@ export default function AdminClassifiedsPage() {
           </button>
         </div>
       </div>
+
+      {actionError && (
+        <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-3 text-red-700 text-sm mb-6">
+          {actionError}
+        </div>
+      )}
 
       {/* Edit / Add Modal */}
       {editing && (
