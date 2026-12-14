@@ -68,10 +68,10 @@ export default function AboutPage() {
             </div>
             <div>
               <Image
-                src="/images/07-62f11fa14e9a1f8c65f28066_4b-New-Logo-with-KARNI-PIER-LLC-plus-dba-PIERS-2-U-300x178.jpeg"
-                alt="Karni-Pier LLC dba Piers 2U company logo"
+                src="/images/karni-piers-logo.png"
+                alt="Karni-Piers company logo"
                 width={300}
-                height={178}
+                height={103}
                 className="mx-auto"
               />
               <div className="mt-8 grid grid-cols-3 gap-4 text-center">

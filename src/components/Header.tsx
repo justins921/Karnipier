@@ -24,10 +24,10 @@ export default function Header() {
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
             <Image
-              src="/images/07-62f11fa14e9a1f8c65f28066_4b-New-Logo-with-KARNI-PIER-LLC-plus-dba-PIERS-2-U-300x178.jpeg"
-              alt="Karni-Pier LLC dba Piers 2U - Custom Dock Builder Wisconsin"
-              width={180}
-              height={107}
+              src="/images/karni-piers-logo.png"
+              alt="Karni-Piers - Custom Dock Builder Wisconsin"
+              width={264}
+              height={90}
               className="h-14 w-auto"
               priority
             />

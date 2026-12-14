@@ -37,8 +37,7 @@ const jsonLd = {
   ],
   foundingDate: "1950",
   priceRange: "$$",
-  image:
-    "/images/07-62f11fa14e9a1f8c65f28066_4b-New-Logo-with-KARNI-PIER-LLC-plus-dba-PIERS-2-U-300x178.jpeg",
+  image: "/images/karni-piers-logo.png",
   sameAs: [],
 };
 
